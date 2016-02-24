@@ -86,8 +86,13 @@ Darwin)
 *_NT-*)
     OS='windows'
     CORES=$NUMBER_OF_PROCESSORS
-    # VS2013 x64 Native Tools Command Prompt
     case "$MSVS" in
+    2015)
+        devenv() {
+            cmd /c "${VS140COMNTOOLS}VsDevCmd.bat" '&' devenv.com "$@"
+        }
+        INSTALL_VER=${VER}_${MSVS}
+        ;;
     2013)
         devenv() {
             cmd /c "${VS120COMNTOOLS}VsDevCmd.bat" '&' devenv.com "$@"
