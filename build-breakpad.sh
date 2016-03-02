@@ -1,3 +1,5 @@
+#!/bin/bash -ex
+# Download & build breakpad on the local machine
 # works on Linux, OS X and Windows
 # leaves output in /tmp/prebuilts/google-breakpad/$OS-x86
 
@@ -43,22 +45,17 @@ install_headers()
 }
 
 PROJ=google-breakpad
-VER=f766c4d7
-LSS_VER=92920301
-GYP_VER=265f495c
+VER=fed9db36
+LSS_VER=08056836
+GYP_VER=f06a5a0e
 
-MSVS=2013
+MSVS=2015
 
 source $(dirname "$0")/build-common.sh "$@"
 
 git clone https://chromium.googlesource.com/breakpad/breakpad --no-checkout sources
 cd sources
 git checkout $VER
-
-# This commit fixes dump_syms on mac. We can't just fast-forward to this commit
-# yet, one of the later commits breaks "make install" on linux.
-# TODO(labath): Fix make install upstream, so we can update properly here.
-git cherry-pick cc7b69a8
 
 # these patches make it possible to build minidump_stackwalk on windows
 # TODO(labath): Upstream these patches, so that we don't need to patch it locally
